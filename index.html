@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2196F3">
+    <meta name="description" content="Ứng dụng tính điểm cho 4 người chơi - Hỗ trợ offline">
+    
+    <title>Tính Tổng Tiền</title>
+    
+    <!-- PWA manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>🎴 TÍNH TỔNG TIỀN</h1>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Players Grid -->
+            <div class="players-grid" id="playersGrid">
+                <!-- Player columns will be inserted here by JavaScript -->
+            </div>
+
+            <!-- History Section -->
+            <aside class="history-panel">
+                <h2>📋 Lịch Sử</h2>
+                <div class="turn-counter">
+                    <span id="turnLabel">Turn: 0</span>
+                </div>
+                <div class="history-content" id="historyContent">
+                    <p class="empty-history">Chưa có lịch sử</p>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Total Sum -->
+        <div class="total-sum">
+            <span class="total-label">TỔNG CỘNG:</span>
+            <span class="total-value" id="totalSum">0</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="btn btn-danger" id="undoBtn" onclick="undoLastTurn()">
+                ↶ XÓA TURN CUỐI
+            </button>
+            <button class="btn btn-primary" id="resetBtn" onclick="resetAll()">
+                🔄 RESET TẤT CẢ
+            </button>
+        </div>
+
+        <!-- Install Prompt (PWA) -->
+        <div class="install-prompt" id="installPrompt" style="display: none;">
+            <p>Cài đặt ứng dụng để dùng offline!</p>
+            <button class="btn btn-success" id="installBtn">Cài Đặt</button>
+            <button class="btn-close" onclick="closeInstallPrompt()">×</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script>
+        // Register service worker for PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+                .then(reg => console.log('Service Worker registered'))
+                .catch(err => console.log('Service Worker registration failed'));
+        }
+
+        // PWA Install prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installPrompt').style.display = 'flex';
+        });
+
+        document.getElementById('installBtn').addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                deferredPrompt = null;
+                document.getElementById('installPrompt').style.display = 'none';
+            }
+        });
+
+        function closeInstallPrompt() {
+            document.getElementById('installPrompt').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

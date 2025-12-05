@@ -1,0 +1,378 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 10px;
+    overflow-x: hidden;
+}
+
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Header */
+.app-header {
+    text-align: center;
+    padding: 20px 10px;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.app-header h1 {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    margin: 0;
+}
+
+/* Main Content */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+@media (min-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr 350px;
+    }
+}
+
+/* Players Grid */
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+@media (min-width: 768px) {
+    .players-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Player Card */
+.player-card {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.player-icon {
+    font-size: 3rem;
+    font-weight: bold;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.player-name {
+    width: 100%;
+    text-align: center;
+    padding: 8px;
+    font-size: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.player-name:focus {
+    border-color: #2196F3;
+}
+
+/* Buttons Grid */
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    width: 100%;
+}
+
+.game-btn {
+    padding: 15px 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.game-btn:active {
+    transform: scale(0.95);
+}
+
+.game-btn:disabled {
+    background: #999 !important;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.btn-1 { background: linear-gradient(135deg, #4CAF50, #45a049); }
+.btn-2 { background: linear-gradient(135deg, #2196F3, #1976D2); }
+.btn-3 { background: linear-gradient(135deg, #FF9800, #F57C00); }
+.btn-4 { background: linear-gradient(135deg, #f44336, #d32f2f); }
+
+/* Score Display */
+.score-display {
+    width: 100%;
+    background: #f5f5f5;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.score-label {
+    font-size: 0.8rem;
+    color: #666;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.score-value {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #2196F3;
+}
+
+.score-value.positive { color: #4CAF50; }
+.score-value.negative { color: #f44336; }
+
+/* History Panel */
+.history-panel {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    max-height: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+.history-panel h2 {
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 1.3rem;
+}
+
+.turn-counter {
+    padding: 10px;
+    background: #e3f2fd;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    color: #2196F3;
+    margin-bottom: 15px;
+}
+
+.history-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+.history-entry {
+    margin-bottom: 15px;
+    padding: 10px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.history-turn {
+    font-weight: bold;
+    color: #2196F3;
+    margin-bottom: 8px;
+    border-bottom: 2px solid #2196F3;
+    padding-bottom: 5px;
+}
+
+.history-player {
+    padding: 5px;
+    font-size: 0.9rem;
+}
+
+.history-player.positive { color: #4CAF50; }
+.history-player.negative { color: #f44336; }
+
+.empty-history {
+    text-align: center;
+    color: #999;
+    padding: 40px 20px;
+}
+
+/* Total Sum */
+.total-sum {
+    background: #333;
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.total-label {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.total-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+.total-value.negative {
+    color: #f44336;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 15px 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    color: white;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #f44336, #d32f2f);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #9C27B0, #7B1FA2);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #4CAF50, #388E3C);
+}
+
+/* Install Prompt */
+.install-prompt {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 15px 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 1000;
+    max-width: 90%;
+}
+
+.install-prompt p {
+    margin: 0;
+    font-weight: 500;
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #999;
+    padding: 0 5px;
+}
+
+/* Scrollbar */
+.history-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.history-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.history-content::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+.history-content::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 767px) {
+    body {
+        padding: 5px;
+    }
+    
+    .app-header {
+        padding: 15px 5px;
+    }
+    
+    .players-grid {
+        padding: 10px;
+        gap: 10px;
+    }
+    
+    .player-card {
+        padding: 10px;
+    }
+    
+    .player-icon {
+        font-size: 2.5rem;
+        width: 70px;
+        height: 70px;
+    }
+    
+    .game-btn {
+        padding: 12px 8px;
+        font-size: 0.9rem;
+    }
+    
+    .history-panel {
+        max-height: 300px;
+    }
+}
